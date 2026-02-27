@@ -2,6 +2,11 @@
 
 A fully containerized fullstack application with Vue.js 3 frontend and .NET 10 REST API backend.
 
+<p align="center">
+  <img src="./images/image.png" alt="project-image" width="300"/>
+</p>
+
+
 ```text
 ┌─────────────┐     HTTP/JSON      ┌────────────────────────────────────┐
 │   Browser   │ ─────────────────► │   Frontend                         │
@@ -33,6 +38,9 @@ A fully containerized fullstack application with Vue.js 3 frontend and .NET 10 R
 ## Quick Start
 
 ```bash
+# Set your OpenWeatherMap API key
+echo "OPENWEATHER_API_KEY=your_api_key_here" >> .env
+
 # Start all services
 docker compose up -d
 
@@ -48,11 +56,23 @@ docker compose down
 Create a `.env` file:
 
 ```env
+# OpenWeatherMap Configuration
+OPENWEATHER_API_KEY=your_api_key_here
+
+# Database Configuration
 DB_NAME=fullstackdb
 DB_USER=postgres
 DB_PASSWORD=postgres
+
+# Environment
 ASPNETCORE_ENV=Development
 ```
+
+### OpenWeatherMap Setup
+
+1. Get a free API key from [openweathermap.org](https://openweathermap.org/api)
+2. Add it to `.env`: `OPENWEATHER_API_KEY=your_key`
+3. The backend will proxy OpenWeatherMap requests for security
 
 ## Useful Commands
 
@@ -71,6 +91,13 @@ docker-compose build --no-cache
 # Clean everything
 docker-compose down -v
 ```
+
+## Frontend Dependencies
+
+- Vue 3.3+
+- Tailwind CSS 4.x
+- Shadcn/UI for Vue
+- Vite (build tool)
 
 ## Next Steps
 

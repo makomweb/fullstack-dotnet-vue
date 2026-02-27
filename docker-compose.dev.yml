@@ -11,14 +11,17 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Development
       ConnectionStrings__DefaultConnection: "Server=postgres;Port=5432;Database=fullstackdb_dev;User Id=devuser;Password=devpass;"
+      OpenWeatherMap__ApiKey: ${OPENWEATHER_API_KEY}
     volumes:
       - ./backend:/app
     command: dotnet run --project FullstackDemo.API/FullstackDemo.API.csproj
 
   frontend:
-    image: node:18-alpine
+    image: node:20
     working_dir: /app
     volumes:
       - ./frontend:/app
       - /app/node_modules
-    command: sh -c "npm install && npm run dev"
+    command: sh -c "npm ci && npm run dev"
+    ports:
+      - "3000:3000"
