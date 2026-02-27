@@ -30,6 +30,7 @@ services:
       ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENV:-Development}
       ASPNETCORE_URLS: http://+:5000
       ConnectionStrings__DefaultConnection: "Server=postgres;Port=5432;Database=${DB_NAME:-fullstackdb};User Id=${DB_USER:-postgres};Password=${DB_PASSWORD:-postgres};"
+      OpenWeatherMap__ApiKey: ${OPENWEATHER_API_KEY}
     ports:
       - "5002:5000"
     depends_on:
