@@ -6,6 +6,7 @@ A fully containerized fullstack application with Vue.js 3 frontend and .NET 10 R
   <img src="./images/image.png" alt="project-image" width="300"/>
 </p>
 
+## Architecture diagram
 
 ```text
 ┌─────────────┐     HTTP/JSON      ┌────────────────────────────────────┐
